@@ -9,11 +9,8 @@ __global__ void leaky_relu_kernel(
     // Write the float32 results into output; this kernel returns no value.
     int idx = blockIdx.x * blockDim.x + threadIdx.x;
     if (idx < N) {
-        if (input[idx] >= 0.0) {
-            output[idx] = input[idx];
-        } else {
-            output[idx] = input[idx] * alpha;
-        }
+        float v = input[idx];
+        output[idx] = v > 0.0f ? v : alpha * v;
     }
 }
 
